@@ -36,6 +36,14 @@ ChannelChar = TypeVar("ChannelChar")
 """Type variable for channel alphabet symbols (output from encoder)."""
 
 
+class BinaryAlphabet(str, Enum):
+    zero = "0"
+    one = "1"
+
+    def __str__(self):
+        return self.value
+
+
 @dataclass
 class Message(Generic[Symbol]):
     """
